@@ -34,6 +34,8 @@ fun EditPassageScreen(
     val context = LocalContext.current
     val keyboardController = LocalSoftwareKeyboardController.current
 
+    var currentToast by remember { mutableStateOf<Toast?>(null) }
+
     val passage = passageViewModel.getPassageById(passageId)
     if (passageId == null || passage == null) {
         PassageNotFound()
@@ -53,13 +55,18 @@ fun EditPassageScreen(
                 backgroundColor = MaterialTheme.colors.surface,
                 actions = {
                     TextButton(onClick = {
-                        keyboardController?.hide()
+                        // Cancel previous toast (prevents stacking)
+                        currentToast?.cancel()
 
-                        if (title.isNotBlank() && body.isNotBlank()) {
-                            passageViewModel.updatePassage(passageId, title, body)
-                            Toast.makeText(context, "Passage edited", Toast.LENGTH_SHORT).show()
-                            navController.popBackStack()
+                        if (title.isBlank() || body.isBlank()) {
+                            currentToast = Toast.makeText(context, "Title and body are required", Toast.LENGTH_SHORT).also { it.show() }
+                            return@TextButton
                         }
+
+                        keyboardController?.hide()
+                        passageViewModel.updatePassage(passageId, title, body)
+                        currentToast = Toast.makeText(context, "Passage edited", Toast.LENGTH_SHORT).also { it.show() }
+                        navController.popBackStack()
                     }) {
                         Text("SAVE")
                     }

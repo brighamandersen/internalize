@@ -30,6 +30,8 @@ fun CreatePassageScreen(navController: NavController, passageViewModel: PassageV
     val context = LocalContext.current
     val keyboardController = LocalSoftwareKeyboardController.current
 
+    var currentToast by remember { mutableStateOf<Toast?>(null) }
+
     var title by remember { mutableStateOf("") }
     var body by remember { mutableStateOf("") }
 
@@ -43,13 +45,23 @@ fun CreatePassageScreen(navController: NavController, passageViewModel: PassageV
                 backgroundColor = MaterialTheme.colors.surface,
                 actions = {
                     TextButton(onClick = {
-                        keyboardController?.hide()
+                        // Cancel previous toast (prevents stacking)
+                        currentToast?.cancel()
 
-                        if (title.isNotBlank() && body.isNotBlank()) {
-                            passageViewModel.addPassage(title, body)
-                            Toast.makeText(context, "Passage created", Toast.LENGTH_SHORT).show()
-                            navController.popBackStack()
+                        if (title.isBlank() || body.isBlank()) {
+                            currentToast = Toast.makeText(
+                                context,
+                                "Title and body are required",
+                                Toast.LENGTH_SHORT
+                            ).also { it.show() }
+                            return@TextButton
                         }
+
+                        keyboardController?.hide()
+                        passageViewModel.addPassage(title, body)
+                        Toast.makeText(context, "Passage created", Toast.LENGTH_SHORT)
+                            .also { it.show() }
+                        navController.popBackStack()
                     }) {
                         Text("SAVE")
                     }
