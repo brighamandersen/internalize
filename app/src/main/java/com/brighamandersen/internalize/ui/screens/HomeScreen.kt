@@ -69,7 +69,7 @@ fun HomeScreen(navController: NavController, passageViewModel: PassageViewModel)
                     )
                     if (index < passages.lastIndex) {
                         Divider(
-                            color = MaterialTheme.colors.onSurface.copy(alpha = 0.06f),
+                            color = MaterialTheme.colors.onSurface.copy(alpha = 0.10f),
                             thickness = 1.dp
                         )
                     }
