@@ -4,9 +4,14 @@
 
 Native Android app to help you memorize passages using fill in the blanks!
 
-## Background
+## Internalize Projects
 
-This app was actually originally written in [Flutter](https://github.com/brighamandersen/internalize-flutter) as I thought I needed a cross-platform solution, but then after I saw that at least for the MVP the scope would be more for my own use while I ironed a few things out with the user experience, I decided I'd rather build it in Jetpack Compose and have even better performance, as well as building my skills in native Android which aligned more closely with my goals. While this Jetpack Compose Android app is the main supported platform for Internalize, I built a [simplified web app](https://github.com/brighamandersen/internalize-web) for Internalize as well.
+- [Internalize Flutter](https://github.com/brighamandersen/internalize-flutter)
+  - The original MVP project written in Flutter. Got sidelined once I realized I only needed Android support and wanted better performance with Jetpack Compose.
+- [Internalize Jetpack Compose **(This Project)**](https://github.com/brighamandersen/internalize-web)
+  - Also known as just "Internalize", this is the official version of Internalize. It was built after the Flutter app and is faster and leaner (90% smaller APK file).
+- [Internalize Web](https://github.com/brighamandersen/internalize-web)
+  - A web app made after Internalize Flutter and Internalize Jetpack Compose. More of a proof of concept for progressive web apps. This project was a simplified version focused on memorizing one passage at a time.
 
 ## Screenshots
 
