@@ -1,10 +1,24 @@
 # Internalize
 
-![App banner](./non_code_icons/internalize-canva-banner.jpg)
+![App banner](./README-assets/internalize-canva-banner.jpg)
 
 Native Android app to help you memorize passages using fill in the blanks!
 
+## Background
+
 This app was actually originally written in [Flutter](https://github.com/brighamandersen/internalize-flutter) as I thought I needed a cross-platform solution, but then after I saw that at least for the MVP the scope would be more for my own use while I ironed a few things out with the user experience, I decided I'd rather build it in Jetpack Compose and have even better performance, as well as building my skills in native Android which aligned more closely with my goals. While this Jetpack Compose Android app is the main supported platform for Internalize, I built a [simplified web app](https://github.com/brighamandersen/internalize-web) for Internalize as well.
+
+## Screenshots
+
+<p align="middle">
+  <img src="./README-assets/home-screen-screenshot.jpg" alt="Home screen screenshot" width="45%" />
+  <img src="./README-assets/blanks-screenshot.jpg" alt="Blanks mode screenshot" width="45%" />
+</p>
+
+<p align="middle">
+  <img src="./README-assets/first-letters-screenshot.jpg" alt="First letters mode screenshot" width="45%" />
+  <img src="./README-assets/full-text-screenshot.jpg" alt="Full text mode screenshot" width="45%" />
+</p>
 
 ## Launcher/Store App Icons
 
